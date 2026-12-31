@@ -1,10 +1,15 @@
+import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router';
-import { AdminPage } from '@/admin/pages/AdminPage';
+
 import { HeroPage } from '@/heroes/pages/hero/HeroPage';
 import { HomePage } from '@/heroes/pages/home/HomePage';
-import { SearchPage } from '@/heroes/pages/search/SearchPage';
 import { HeroesLayout } from '@/heroes/layouts/HeroesLayout';
 import { AdminLayout } from '@/admin/layouts/AdminLayout';
+import { SearchPage } from '@/heroes/pages/search/SearchPage';
+
+// la constante se comporta como un nuevo componente de react.
+// eslint-disable-next-line react-refresh/only-export-components
+const AdminPage = lazy(() => import('@/admin/pages/AdminPage'));
 
 export const appRouter = createBrowserRouter([
   {
